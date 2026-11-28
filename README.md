@@ -1,238 +1,75 @@
-# 🏎️ Formula 1 Analytics Hub
+# Formula 1 Analytics Hub
 
-## Demo
-https://f1-analysis-proj.streamlit.app/
+[![Live App](https://img.shields.io/badge/Live%20App-Streamlit-FF4B4B?style=flat-square&logo=streamlit&logoColor=white)](https://f1-analysis-proj.streamlit.app/)
+![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=flat-square&logo=python&logoColor=white)
+![Scikit-learn](https://img.shields.io/badge/Scikit--learn-Regression-F7931E?style=flat-square&logo=scikit-learn&logoColor=white)
 
-## Overview
+Interactive Formula 1 analytics dashboard and predictive modeling suite built with **Python**, **Streamlit**, **Pandas**, **Plotly**, and **Scikit-learn** on the Ergast Formula One historical database.
 
-Formula 1 Analytics Hub is an interactive data analytics dashboard built using Python and Streamlit. The project explores historical Formula 1 race data through data cleaning, exploratory analysis, visualization, and predictive modeling.
+**Live Dashboard:** [f1-analysis-proj.streamlit.app](https://f1-analysis-proj.streamlit.app/)
 
-The dashboard allows users to analyze driver performance, constructor statistics, race weekends, championship standings, and machine learning predictions through an intuitive web interface.
+## Modules
 
----
+| Page | Capabilities |
+| :--- | :--- |
+| **Overview** | Multi-season F1 statistics, global circuit map, championship standings, and season progression |
+| **Driver Analytics** | Career profiles (wins, podiums, poles, points), head-to-head comparisons, and radar charts |
+| **Constructor Analytics** | Historical team points progression, teammate battles, qualifying vs. race finish comparisons |
+| **Race Weekend Analysis** | Official classifications, lap pace, pit stop timing, and grid-to-finish correlation |
+| **Predictive Analytics** | Linear regression finish-position model using grid position, driver experience, recent form, and constructor points, evaluated with $R^2$, MAE, and RMSE |
 
-## Features
+## Stack
 
-### 📊 Overview Dashboard
+- **Data & ML:** Python, Pandas, NumPy, Scikit-learn
+- **Visualization & UI:** Streamlit, Plotly, Matplotlib
+- **Dataset:** Ergast Formula One Historical Database (drivers, constructors, races, circuits, results, qualifying, pit stops, standings)
 
-* Historical Formula 1 statistics
-* Global F1 circuit map
-* Season progression analysis
-* Driver and Constructor standings
-* Championship trends
-
-### 👨‍🏎️ Driver Analytics
-
-* Driver profile lookup
-* Career statistics
-* Wins, podiums, poles, and points
-* Head-to-head driver comparison
-* Radar chart performance analysis
-
-### 🏁 Constructor Analytics
-
-* Constructor performance history
-* Seasonal points progression
-* Teammate battle analysis
-* Qualifying comparisons
-* Race performance comparisons
-
-### 🔧 Race Weekend Analysis
-
-* Official race classifications
-* Lap pace analysis
-* Pit stop analytics
-* Grid vs Finish position analysis
-* Race telemetry exploration
-
-### 🤖 Predictive Analytics
-
-Simple Machine Learning model built using Linear Regression.
-
-Features used:
-
-* Starting Grid Position
-* Driver Experience
-* Recent Driver Form
-* Team Championship Points
-
-Evaluation Metrics:
-
-* R² Score
-* Mean Absolute Error (MAE)
-* Root Mean Squared Error (RMSE)
-
----
-
-## Technologies Used
-
-### Programming Language
-
-* Python
-
-### Libraries
-
-* Streamlit
-* Pandas
-* NumPy
-* Plotly
-* Scikit-Learn
-* Matplotlib
-
-### Data Science Techniques
-
-* Data Cleaning
-* Data Wrangling
-* Exploratory Data Analysis (EDA)
-* Feature Engineering
-* Regression Modeling
-* Interactive Visualization
-
----
-
-## Project Structure
+## Repository Layout
 
 ```text
-PL2_Project/
-│
+F1-analysis-project/
 ├── Dashboard/
 │   ├── app.py
 │   ├── data_loader.py
 │   ├── styles.css
-│   │
 │   └── Pages/
 │       ├── 1_Overview.py
 │       ├── 2_Drivers.py
 │       ├── 3_Constructors.py
 │       ├── 4_Race_Weekend.py
 │       └── 5_Predictive_Analytics.py
-│
-├── Data/
-│   ├── drivers.csv
-│   ├── constructors.csv
-│   ├── races.csv
-│   ├── results.csv
-│   └── ...
-│
-├── Notebooks/
-│   ├── 1_data_cleaning.ipynb
-│   ├── 2_analysis_visualization.ipynb
-│   ├── 3_predictive_modeling.ipynb
-│   └── Exploration.ipynb
-│
+├── Data/                     # Historical F1 CSV tables
+├── Notebooks/                # Data cleaning, EDA, and predictive modeling notebooks
 ├── requirements.txt
 ├── verify.py
-├── README.md
-├── .gitignore
-└──launch_board.bat
+└── launch_board.bat
 ```
 
----
-
-## Installation
-
-### Clone Repository
+## Quickstart
 
 ```bash
-git clone https://github.com/your-username/F1-analysis-project.git
+git clone https://github.com/Sohham01/F1-analysis-project.git
 cd F1-analysis-project
-```
 
-### Create Virtual Environment
-
-```bash
 python -m venv .venv
-```
+# Windows PowerShell: .\.venv\Scripts\Activate.ps1
+# macOS / Linux:      source .venv/bin/activate
 
-### Activate Environment
-
-Windows:
-
-```bash
-.venv\Scripts\activate
-```
-
-Mac/Linux:
-
-```bash
-source .venv/bin/activate
-```
-
-### Install Dependencies
-
-```bash
 pip install -r requirements.txt
-```
-
----
-
-## Running the Dashboard
-
-From the Dashboard directory:
-
-```bash
+cd Dashboard
 streamlit run app.py
 ```
 
-The dashboard will launch in your browser at:
+Open `http://localhost:8501`.
 
-```text
-http://localhost:8501
-```
+## Contributors (IIM Sambalpur — Group 7)
 
----
-
-## Dataset
-
-Source:
-Ergast Formula One Historical Database
-
-Contains:
-
-* Drivers
-* Constructors
-* Races
-* Circuits
-* Results
-* Qualifying Data
-* Pit Stops
-* Driver Standings
-* Constructor Standings
-
----
-
-## Learning Outcomes
-
-This project demonstrates:
-
-* Data Collection and Preparation
-* Data Cleaning and Transformation
-* Interactive Dashboard Development
-* Exploratory Data Analysis
-* Statistical Analysis
-* Machine Learning Implementation
-* Data Visualization
-* Software Project Organization
-
----
-
-## Group Information
-
-### Group No. 7
-
-1. Apurv Singh (Roll no.-2025BSDSAI021)
-   [@SICKKUNT]
-2. Gaurav Singh (Roll no.-2025BSDSAI042)
-   [@gauravwww]
-3. Livaansh Choudhary (Roll no.-2025BSDSAI049)
-   [@itzmelivaansh-pixel]
-4. Sohham Choudhary (Roll no.-2025BSDSAI077)
-   [@Sohham01]
-5. Varun Sharma (Roll no.-2025BSDSAI083)
-   [@varunsh1812-arch]
-
----
+- **Sohham Choudhary** ([@Sohham01](https://github.com/Sohham01))
+- **Apurv Singh** ([@SICKKUNT](https://github.com/SICKKUNT))
+- **Gaurav Singh** ([@gauravwww](https://github.com/gauravwww))
+- **Livaansh Choudhary** ([@itzmelivaansh-pixel](https://github.com/itzmelivaansh-pixel))
+- **Varun Sharma** ([@varunsh1812-arch](https://github.com/varunsh1812-arch))
 
 ## License
 
-This project is developed for academic purposes as part of a Data Analytics and Programming Laboratory course.
+Developed for academic coursework in Data Analytics and Programming Laboratory at IIM Sambalpur.
