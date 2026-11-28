@@ -88,7 +88,7 @@ with col_c2:
             margin=dict(l=0, r=0, t=10, b=0),
             height=210
         )
-        st.plotly_chart(fig_const, use_container_width=True)
+        st.plotly_chart(fig_const, width="stretch")
     else:
         st.info("No season history available.")
 
@@ -224,7 +224,7 @@ if len(constructor_seasons) > 0:
             })
             
         details_df = pd.DataFrame(race_details)
-        st.dataframe(details_df, use_container_width=True, hide_index=True)
+        st.dataframe(details_df, width="stretch", hide_index=True)
     else:
         st.info("The selected constructor did not run at least 2 drivers in this season.")
 else:

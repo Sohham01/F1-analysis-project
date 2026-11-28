@@ -58,7 +58,7 @@ with col_left:
         
         display_ds = final_driver_standings[['position', 'driver_name', 'code', 'points', 'wins']].reset_index(drop=True)
         display_ds.columns = ['Pos', 'Driver', 'Code', 'Points', 'Wins']
-        st.dataframe(display_ds, use_container_width=True, hide_index=True)
+        st.dataframe(display_ds, width="stretch", hide_index=True)
     else:
         st.info("No driver standings data found for this season.")
 
@@ -75,7 +75,7 @@ with col_right:
         
         display_cs = final_constructor_standings[['position', 'constructor_name', 'points', 'wins']].reset_index(drop=True)
         display_cs.columns = ['Pos', 'Constructor', 'Points', 'Wins']
-        st.dataframe(display_cs, use_container_width=True, hide_index=True)
+        st.dataframe(display_cs, width="stretch", hide_index=True)
     else:
         st.info("No constructor standings data found for this season (not introduced until 1958).")
 
@@ -113,7 +113,7 @@ if len(year_driver_standings) > 0:
         legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1),
         margin=dict(l=0, r=0, t=10, b=0)
     )
-    st.plotly_chart(fig_line, use_container_width=True)
+    st.plotly_chart(fig_line, width="stretch")
 else:
     st.info("Progression data not available for this season.")
 
@@ -147,7 +147,7 @@ with col_w:
             margin=dict(l=0, r=0, t=0, b=0),
             height=300
         )
-        st.plotly_chart(fig_wins, use_container_width=True)
+        st.plotly_chart(fig_wins, width="stretch")
     else:
         st.info("No race results data found for this year.")
 
@@ -161,4 +161,4 @@ with col_l:
     calendar_df = year_races[['round', 'name', 'date']].reset_index(drop=True)
     calendar_df.columns = ['Round', 'Grand Prix', 'Date']
     calendar_df['Date'] = calendar_df['Date'].dt.strftime('%d %b %Y')
-    st.dataframe(calendar_df, use_container_width=True, hide_index=True, height=260)
+    st.dataframe(calendar_df, width="stretch", hide_index=True, height=260)

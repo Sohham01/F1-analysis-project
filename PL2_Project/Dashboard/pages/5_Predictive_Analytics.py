@@ -227,4 +227,4 @@ with col_m2:
         margin=dict(l=0, r=0, t=10, b=0),
         height=240
     )
-    st.plotly_chart(fig_coef, use_container_width=True)
+    st.plotly_chart(fig_coef, width="stretch")

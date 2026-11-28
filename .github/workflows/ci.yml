@@ -17,5 +17,9 @@ jobs:
           cache: pip
       - name: Install dependencies
         run: pip install -r requirements.txt
+      - name: Run data verification
+        run: python PL2_Project/verify.py
       - name: Run regression evaluation
         run: python PL2_Project/evaluate_model.py
+      - name: Smoke-test all 6 Streamlit dashboard pages
+        run: python PL2_Project/test_dashboard_smoke.py

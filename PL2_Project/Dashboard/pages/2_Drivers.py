@@ -173,7 +173,7 @@ if mode == "Driver Profile Lookup":
             margin=dict(l=0, r=0, t=10, b=0),
             height=300
         )
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
 
 else:
     st.markdown("### Head-to-Head Driver Comparison")
@@ -294,6 +294,6 @@ else:
                     margin=dict(l=40, r=40, t=10, b=10),
                     height=330
                 )
-                st.plotly_chart(fig, use_container_width=True)
+                st.plotly_chart(fig, width="stretch")
         else:
             st.info("Data is missing for one or both selected drivers.")

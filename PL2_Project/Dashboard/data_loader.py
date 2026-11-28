@@ -10,20 +10,14 @@ def get_file_path(filename):
 
 @st.cache_data
 def load_csv(filename, replace_nulls=True):
-    """Loads a CSV file and replaces '\\N' with standard NaN."""
+    """Loads a CSV file, parsing Ergast '\\N' markers natively as NaN in the C parser."""
     filepath = get_file_path(filename)
     if not os.path.exists(filepath):
         raise FileNotFoundError(f"Data file not found: {filepath}")
-    
-    # Read CSV
-    df = pd.read_csv(filepath)
-    
-    # Replace Ergast's '\N' with NaN
+
     if replace_nulls:
-        df = df.replace(r'\\N', np.nan, regex=True)
-        df = df.replace(r'\\N', np.nan) # Handle non-string exact matches
-        
-    return df
+        return pd.read_csv(filepath, na_values=[r"\N"], low_memory=False)
+    return pd.read_csv(filepath, low_memory=False)
 
 @st.cache_data
 def get_drivers():
@@ -59,6 +53,9 @@ def get_circuits():
     """Loads and cleans circuits data."""
     df = load_csv('circuits.csv')
     df['circuitId'] = pd.to_numeric(df['circuitId'])
+    df['lat'] = pd.to_numeric(df['lat'], errors='coerce')
+    df['lng'] = pd.to_numeric(df['lng'], errors='coerce')
+    df['alt'] = pd.to_numeric(df['alt'], errors='coerce').fillna(0)
     return df
 
 @st.cache_data
@@ -185,29 +182,32 @@ def get_pit_stops_merged():
     return df
 
 @st.cache_data
-def get_lap_times_for_race(race_id):
-    """Loads and filters lap times for a specific race to save memory/time."""
+def _get_all_lap_times():
+    """Loads compact numeric lap_times once to avoid re-reading the 17.8 MB CSV per race."""
     filepath = get_file_path('lap_times.csv')
     if not os.path.exists(filepath):
         raise FileNotFoundError(f"Data file not found: {filepath}")
-    
-    # Read in chunks or use pandas query on filtered index to be faster
-    # Since lap_times is 17MB, we can load it, but we can filter it
-    # standard read is fine and fast enough with cache
-    df = pd.read_csv(filepath)
-    df = df[df['raceId'] == int(race_id)].copy()
-    
-    # Clean up
-    df['raceId'] = pd.to_numeric(df['raceId'])
-    df['driverId'] = pd.to_numeric(df['driverId'])
-    df['lap'] = pd.to_numeric(df['lap'])
-    df['position'] = pd.to_numeric(df['position'])
-    df['milliseconds'] = pd.to_numeric(df['milliseconds'])
-    
+
+    df = pd.read_csv(
+        filepath,
+        usecols=['raceId', 'driverId', 'lap', 'position', 'milliseconds'],
+        na_values=[r"\N"],
+    )
+    for col in ('raceId', 'driverId', 'lap', 'position', 'milliseconds'):
+        df[col] = pd.to_numeric(df[col], errors='coerce', downcast='integer')
+    return df
+
+
+@st.cache_data
+def get_lap_times_for_race(race_id):
+    """Returns cached lap times for a specific race without re-reading lap_times.csv."""
+    all_laps = _get_all_lap_times()
+    df = all_laps[all_laps['raceId'] == int(race_id)].copy()
+
     # Merge driver name
     drivers = get_drivers()
     df = df.merge(drivers[['driverId', 'driver_name', 'code']], on='driverId', how='left')
-    
+
     df = df.sort_values(by=['lap', 'position'])
     return df
 

@@ -68,7 +68,7 @@ if len(race_names) > 0:
     classification_df['Time/Retired'] = classification_df['Time/Retired'].fillna(classification_df['Status'])
     classification_df = classification_df.drop(columns=['Status'])
     
-    st.dataframe(classification_df, use_container_width=True, hide_index=True)
+    st.dataframe(classification_df, width="stretch", hide_index=True)
     
     # Tabs for analytics
     tab1, tab2, tab3 = st.tabs(["🏎️ Lap Pace Analysis", "🔧 Pit Stop Analytics", "📊 Grid vs. Finish Changes"])
@@ -112,7 +112,7 @@ if len(race_names) > 0:
                         margin=dict(l=0, r=0, t=10, b=0),
                         height=400
                     )
-                    st.plotly_chart(fig_laps, use_container_width=True)
+                    st.plotly_chart(fig_laps, width="stretch")
                 else:
                     st.warning("Please select at least one driver to plot the lap times.")
             else:
@@ -133,7 +133,7 @@ if len(race_names) > 0:
                 st.markdown("**Pit Stop Records**")
                 display_pit = race_pit_stops[['stop', 'lap', 'driver_name', 'time', 'duration']].sort_values(by=['lap', 'stop'])
                 display_pit.columns = ['Stop No', 'Lap', 'Driver', 'Time of Day', 'Duration (s)']
-                st.dataframe(display_pit, use_container_width=True, hide_index=True, height=300)
+                st.dataframe(display_pit, width="stretch", hide_index=True, height=300)
                 
             with col_chart:
                 st.markdown("**Average Pit Stop Duration by Constructor**")
@@ -161,7 +161,7 @@ if len(race_names) > 0:
                     margin=dict(l=0, r=0, t=10, b=0),
                     height=300
                 )
-                st.plotly_chart(fig_pit, use_container_width=True)
+                st.plotly_chart(fig_pit, width="stretch")
         else:
             st.info("Pit stop duration analysis is not available for this race (data typically starts around 2011).")
             
@@ -205,6 +205,6 @@ if len(race_names) > 0:
             xaxis=dict(tickmode='linear', tick0=1, dtick=1),
             yaxis=dict(tickmode='linear', tick0=1, dtick=1)
         )
-        st.plotly_chart(fig_scatter, use_container_width=True)
+        st.plotly_chart(fig_scatter, width="stretch")
 else:
     st.error("No races found for the selected year.")

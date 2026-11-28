@@ -109,14 +109,8 @@ with col_right:
     </div>
     """, unsafe_allow_html=True)
     
-    # Load and clean circuit lat/lng for mapping
+    # Create circuit map (lat/lng/alt are pre-cleaned in get_circuits)
     try:
-        # Cast lat/lng to numeric
-        circuits_df['lat'] = pd.to_numeric(circuits_df['lat'], errors='coerce')
-        circuits_df['lng'] = pd.to_numeric(circuits_df['lng'], errors='coerce')
-        circuits_df['alt'] = pd.to_numeric(circuits_df['alt'], errors='coerce').fillna(0)
-        
-        # Create map
         fig = px.scatter_geo(
             circuits_df,
             lat='lat',
@@ -144,6 +138,6 @@ with col_right:
             height=400
         )
         
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
     except Exception as e:
         st.error(f"Error creating circuit map: {e}")
